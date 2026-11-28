@@ -4,7 +4,7 @@
 
 ## 必读
 
-任何会话开始工作前,先读 [`HANDOFF.md`](./HANDOFF.md)(前期探索的完整交接:已验证机制、已失败路径、关键实测)与 [`DESIGN.md`](./DESIGN.md)(设计定稿:架构、状态机、模块、数据模型、流程、UI、里程碑)。HANDOFF 回答"为什么这么设计",DESIGN 回答"具体怎么做";两者冲突时以 DESIGN 为准并回头修订 HANDOFF 相应事实。
+任何会话开始工作前,先读 [`HANDOFF.md`](./docs/HANDOFF.md)(前期探索的完整交接:已验证机制、已失败路径、关键实测)与 [`DESIGN.md`](./docs/DESIGN.md)(设计定稿:架构、状态机、模块、数据模型、流程、UI、里程碑)。HANDOFF 回答"为什么这么设计",DESIGN 回答"具体怎么做";两者冲突时以 DESIGN 为准并回头修订 HANDOFF 相应事实。
 
 ## 硬规则
 

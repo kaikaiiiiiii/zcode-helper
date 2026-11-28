@@ -1,3 +1,25 @@
+## 轮次 40：目录整理（2026-11-28 10:40，v0.6.0）
+
+根目录只留"必须在那儿"的东西：
+
+```
+根目录   .gitignore  AGENTS.md  LICENSE  README.md  package.json  package-lock.json  run.bat
+         .github/  assets/  dist/(忽略)  docs/  logs/(忽略)  node_modules/(忽略)  scripts/  src/  test/  ui/
+docs/    DESIGN.md  DEVLOG.md  HANDOFF.md  TODO.md  手动测试清单.md  images/
+src/     main.js  preload.js  + 其余源码
+```
+
+改动：
+1. `DESIGN/DEVLOG/HANDOFF/TODO.md` → `docs/`（README 与 AGENTS.md 留在根：前者 GitHub 首页、后者是 agent 约定的入口）；
+2. `main.js` / `preload.js` → `src/`；`package.json` 的 `main` 改为 `src/main.js`，打包 `files` 同步；
+3. `src/main.js` 内的 `__dirname` 路径统一加一层（`ROOT = __dirname/..`）── assets / ui / 开发日志目录；
+   `require('./src/*')` → `require('./*')`；
+4. 文档互链同步（AGENTS → ./docs/…，DESIGN → ../AGENTS.md）。
+
+验证：单元 74 / DOM 76 全绿；`electron .` 正常启动（probe/plan-state 正常）；
+`npm run build:dir` 成功，asar 内含 `src/main.js`、`src/preload.js`、`ui/**`、`assets/**` 且无根级 main.js；
+打包后的 `ZCodeHelper.exe` 能启动、窗口标题「ZCode Helper」。
+
 ## 轮次 38：误注入事故 + 套餐探针（2026-11-28 01:35，v0.6.0）
 
 ### A. 事故：灯条被注入到用户自己的另一个 Electron 应用（驿传 yichuan）

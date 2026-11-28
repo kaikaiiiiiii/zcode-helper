@@ -9,12 +9,13 @@ const { app, BrowserWindow, Tray, Menu, ipcMain, dialog, nativeImage, shell, pow
 const path = require('path');
 const os = require('os');
 const fs = require('fs');
-const { Engine } = require('./src/engine'); // 纯 Node 模块，顶层引入安全
-const adapter = require('./src/dom-adapter');
+const { Engine } = require('./engine'); // 纯 Node 模块，顶层引入安全
+const adapter = require('./dom-adapter');
 
 const IS_SMOKE = process.argv.includes('--smoke');
 const IS_DEBUG = process.argv.includes('--debug'); // --debug 保留默认菜单（含 DevTools）；交付形态无菜单
-const ASSETS = path.join(__dirname, 'assets');
+const ROOT = path.join(__dirname, '..');
+const ASSETS = path.join(ROOT, 'assets');
 
 app.setName('ZCode Helper');
 
@@ -49,7 +50,7 @@ if (!app.requestSingleInstanceLock()) {
 if (!IS_DEBUG) Menu.setApplicationMenu(null);
 
 // 开发测试阶段（源码运行，app.isPackaged=false）日志落代码库 logs/；打包后自动回到 userData（2026-11-19 用户决定）
-const DEV_LOG_DIR = app.isPackaged ? null : path.join(__dirname, 'logs');
+const DEV_LOG_DIR = app.isPackaged ? null : path.join(ROOT, 'logs');
 
 let engine = null;
 let panelWin = null;
@@ -67,7 +68,7 @@ function broadcast(channel, payload) {
 }
 
 function loadPage(win, file) {
-  win.loadFile(path.join(__dirname, 'ui', file));
+  win.loadFile(path.join(ROOT, 'ui', file));
 }
 
 function createPanel() {
@@ -298,7 +299,7 @@ async function runSmoke() {
     check('queue.counts', q.counts().pending === 1 && q.counts().sent === 1, q.counts());
     q.remove(a.added.id); q.remove(c.added.id);
     // 3) 时间表（含跨午夜）
-    const { Scheduler } = require('./src/scheduler');
+    const { Scheduler } = require('./scheduler');
     const sch = new Scheduler(engine.config, () => {});
     const mk = hm => { const [H, M] = hm.split(':').map(Number); const d = new Date(); d.setHours(H, M, 0, 0); return d; };
     engine.config.data.modeSchedule = { activeFrom: '23:00', activeTo: '23:59' };

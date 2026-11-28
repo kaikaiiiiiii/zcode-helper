@@ -1,6 +1,6 @@
 # zcode-helper — 设计文档
 
-> 事实依据见 [HANDOFF.md](./HANDOFF.md)(已验证机制 / 已失败路径 / 关键实测);行为规则见 [AGENTS.md](./AGENTS.md)。
+> 事实依据见 [HANDOFF.md](./HANDOFF.md)(已验证机制 / 已失败路径 / 关键实测);行为规则见 [AGENTS.md](../AGENTS.md)。
 > 本文档定义"怎么做":架构、状态机、模块、数据、流程、UI。带 ⚠️ 的是可调默认值,实现前可再议。
 
 ## 1. 目标与非目标
